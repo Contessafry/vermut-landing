@@ -98,6 +98,8 @@ export const links = {
   gameReport: `${site.githubUrl}/issues/new?title=${encodeURIComponent("Game report: ")}`,
   contributing: `${site.githubUrl}/blob/main/CONTRIBUTING.md`,
   license: `${site.githubUrl}/blob/main/LICENSE`,
+  authorGithub: "https://github.com/Contessafry",
+  racklot: "https://racklot.vercel.app/",
 } as const;
 
 /** True while any public placeholder is still in use (shown in README check). */
