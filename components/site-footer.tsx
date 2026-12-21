@@ -61,9 +61,33 @@ export async function SiteFooter({ path }: { path?: (l: Locale) => string } = {}
           </nav>
         ))}
         <LanguageSwitcher variant="list" path={path} className="col-span-2 md:col-span-4 lg:col-span-2" />
-        <p className="col-span-full border-t border-white/10 pt-8 text-[0.8125rem] leading-relaxed text-neutral-400">
-          {f.legal} <span className="whitespace-nowrap">{content.ui.version(version)}.</span>
-        </p>
+        <div className="col-span-full border-t border-white/10 pt-8">
+          <p className="text-[0.8125rem] leading-relaxed text-neutral-400">
+            {f.legal} <span className="whitespace-nowrap">{content.ui.version(version)}.</span>
+          </p>
+          <p className="mt-3 text-[0.8125rem] leading-relaxed text-neutral-400">
+            Built by{" "}
+            <a
+              href={links.authorGithub}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-[3px] hover:text-white hover:underline"
+            >
+              contessafry
+              <span className="sr-only">{content.ui.opensNewTab}</span>
+            </a>
+            {" · "}
+            <a
+              href={links.racklot}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-[3px] hover:text-white hover:underline"
+            >
+              Racklot
+              <span className="sr-only">{content.ui.opensNewTab}</span>
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
