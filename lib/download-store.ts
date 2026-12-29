@@ -222,7 +222,6 @@ async function withTimeout<T>(ms: number, fn: () => Promise<T>): Promise<T> {
       fn(),
       new Promise<never>((_, reject) => {
         timer = setTimeout(() => reject(new Error(`Redis timed out after ${ms}ms`)), Math.max(1, ms));
-        timer.unref?.();
       }),
     ]);
   } finally {
