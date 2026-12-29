@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { connection, NextResponse } from "next/server";
-import { isBlobConfigured, readStats } from "@/lib/download-store";
+import { isDownloadStoreConfigured, readStats } from "@/lib/download-store";
 
 /** Covers one 10s shared read across all 7 days, with headroom. Not 7×10s. */
 export const maxDuration = 15;
@@ -28,7 +28,7 @@ function providedSecret(request: Request): string | null {
  * `?date=` is ignored — this endpoint does not accept a date query.
  * Out-of-retention and invalid-date cases are not reachable here; they are
  * handled by readCountedDay() for the later range-query PR.
- * readStats() uses one 10s deadline for all 7 days; expiry is 503 blob_unavailable,
+ * readStats() uses one 10s deadline for all 7 days; expiry is 503 blob_unavailable (code kept for compatibility),
  * never a day of zeros.
  */
 export async function GET(request: Request) {
@@ -41,7 +41,7 @@ export async function GET(request: Request) {
   if (!provided || !secretsEqual(provided, expected)) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: { "Cache-Control": "private, no-store" } });
   }
-  if (!isBlobConfigured()) {
+  if (!isDownloadStoreConfigured()) {
     return NextResponse.json(
       { error: "blob_unconfigured" },
       { status: 503, headers: { "Cache-Control": "private, no-store" } },

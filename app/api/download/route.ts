@@ -7,7 +7,7 @@ export const maxDuration = 30;
 /**
  * Counted download hop. Always 302s to a hardcoded GitHub URL for the channel.
  * Attribution (`src`) and path are query params from the client; they are never
- * forwarded to GitHub. Counting is best-effort: Blob failures do not affect the
+ * forwarded to GitHub. Counting is best-effort: Redis failures do not affect the
  * redirect.
  */
 async function redirectToGithub(request: Request) {
